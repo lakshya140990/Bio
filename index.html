@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberpunk Science Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Rajdhani',sans-serif;
+    background:#050510;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Animated Grid Background */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(#0ff1 1px, transparent 1px),
+    linear-gradient(90deg, #0ff1 1px, transparent 1px);
+    background-size:50px 50px;
+    animation:gridMove 15s linear infinite;
+    z-index:-1;
+}
+
+@keyframes gridMove{
+    0%{background-position:0 0,0 0;}
+    100%{background-position:0 1000px,1000px 0;}
+}
+
+/* Neon Text */
+.neon{
+    color:#0ff;
+    text-shadow:0 0 10px #0ff, 0 0 20px #ff00ff;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    background:#000000cc;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    backdrop-filter:blur(10px);
+    z-index:100;
+}
+
+nav h1{
+    font-family:'Orbitron',sans-serif;
+    color:#ff00ff;
+}
+
+nav a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#0ff;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff00ff;
+}
+
+/* Sections */
+section{
+    min-height:100vh;
+    padding:120px 10%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* Hero */
+.hero{
+    text-align:center;
+}
+
+.hero h2{
+    font-size:3rem;
+    font-family:'Orbitron';
+    animation:flicker 3s infinite alternate;
+}
+
+@keyframes flicker{
+    0%{opacity:1;}
+    50%{opacity:0.8;}
+    100%{opacity:1;}
+}
+
+.hero img{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    margin-top:30px;
+    border:4px solid #0ff;
+    box-shadow:0 0 20px #0ff;
+    transition:0.5s;
+}
+
+.hero img:hover{
+    transform:scale(1.1) rotate(5deg);
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:#111122;
+    padding:20px;
+    border-radius:15px;
+    transition:0.4s;
+    box-shadow:0 0 15px #000;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #0ff, 0 0 40px #ff00ff;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#000;
+    color:#0ff;
+}
+
+/* Scroll animation */
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>CYBER SCIENTIST</h1>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#dream">Dream</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h2 class="neon">Future Aeronautical Engineer</h2>
+    <p>Class 9 | Science • Coding • Robotics Enthusiast</p>
+    <img src="https://images.unsplash.com/photo-1581090700227-1e8b8f5c2b8c" alt="Profile">
+</section>
+
+<section id="about" class="reveal">
+    <h2 class="neon">About Me</h2>
+    <p>I am deeply passionate about science, space exploration, and robotics. I enjoy building projects, learning programming, and understanding how aircraft and rockets work.</p>
+</section>
+
+<section id="skills" class="reveal">
+    <h2 class="neon">Skills</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Coding">
+            <h3>Programming</h3>
+            <p>HTML, CSS, JavaScript, Python basics.</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581091870627-3d3b1b4a0b8f" alt="Robotics">
+            <h3>Robotics</h3>
+            <p>Arduino projects, sensors, automation experiments.</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa" alt="Science">
+            <h3>Science Exploration</h3>
+            <p>Physics experiments, aerospace curiosity, model rockets.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="reveal">
+    <h2 class="neon">Projects</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f" alt="Robot">
+            <h3>Line Following Robot</h3>
+            <p>Built a small autonomous robot using IR sensors.</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="Rocket">
+            <h3>Mini Rocket Model</h3>
+            <p>Designed a basic model rocket for understanding thrust and aerodynamics.</p>
+        </div>
+    </div>
+</section>
+
+<section id="dream" class="reveal">
+    <h2 class="neon">My Dream</h2>
+    <p>My goal is to become an Aeronautical Engineer and contribute to space research, aircraft design, and futuristic aerospace technology.</p>
+</section>
+
+<footer>
+    © 2026 Cyber Science Portfolio
+</footer>
+
+<script>
+window.addEventListener('scroll',function(){
+    const reveals=document.querySelectorAll('.reveal');
+    for(let i=0;i<reveals.length;i++){
+        let windowHeight=window.innerHeight;
+        let revealTop=reveals[i].getBoundingClientRect().top;
+        let revealPoint=150;
+        if(revealTop < windowHeight - revealPoint){
+            reveals[i].classList.add('active');
+        }
+    }
+});
+</script>
+
+</body>
+</html>
